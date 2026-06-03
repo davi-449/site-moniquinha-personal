@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #0B0B0C;
+    color: #FAFAFA;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  /* Custom Selection */
+  ::selection {
+    background-color: #D4AF37;
+    color: #0B0B0C;
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0B0B0C;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #222225;
+    border-radius: 4px;
+    border: 2px solid #0B0B0C;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #D4AF37;
+  }
+}
+
+@layer utilities {
+  .text-gradient-gold {
+    background: linear-gradient(135deg, #FFF 30%, #F3E5AB 70%, #D4AF37 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .text-gradient-bronze {
+    background: linear-gradient(135deg, #F3E5AB 0%, #D4AF37 50%, #AA8822 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .glass-card {
+    background: rgba(22, 22, 24, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  }
+
+  .glass-card-hover {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .glass-card-hover:hover {
+    background: rgba(22, 22, 24, 0.85);
+    border-color: rgba(212, 175, 55, 0.3);
+    box-shadow: 0 12px 40px 0 rgba(212, 175, 55, 0.1);
+    transform: translateY(-4px);
+  }
+
+  .gold-glow {
+    box-shadow: 0 0 40px -5px rgba(212, 175, 55, 0.15);
+  }
+
+  .gold-glow-hover:hover {
+    box-shadow: 0 0 50px 0 rgba(212, 175, 55, 0.3);
+  }
+
+  .border-glow-gold {
+    position: relative;
+  }
+
+  .border-glow-gold::after {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    border-radius: inherit;
+    background: linear-gradient(to right, rgba(212, 175, 55, 0.8), rgba(243, 229, 171, 0.2), rgba(212, 175, 55, 0.8));
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.5;
+    transition: opacity 0.3s ease;
+  }
+
+  .border-glow-gold:hover::after {
+    opacity: 1;
+  }
+}
